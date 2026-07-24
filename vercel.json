@@ -2,14 +2,14 @@
   "version": 2,
   "builds": [
     {
-      "src": "AI_Attendance_System/app.py",
+      "src": "app.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
-      "src": "(/.*)",
-      "dest": "AI_Attendance_System/app.py"
+      "src": "/(.*)",
+      "dest": "app.py"
     }
   ]
 }

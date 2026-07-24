@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance | AI Attendance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="sidebar">
+      <h4 class="mb-4">AI Attendance</h4>
+      <a href="{{ url_for('dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="{{ url_for('students') }}"><i class="bi bi-people"></i> Students</a>
+      <a class="active" href="{{ url_for('attendance') }}"><i class="bi bi-camera-video"></i> Attendance</a>
+      <a href="{{ url_for('reports') }}"><i class="bi bi-graph-up"></i> Reports</a>
+      <a href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+    <div class="main-content">
+      <nav class="topbar">
+        <div><h4 class="mb-0">Live Attendance Capture</h4></div>
+        <div class="d-flex gap-2">
+          {% if session.get('student_id') %}
+            <a class="btn btn-outline-light" href="{{ url_for('profile') }}">Profile</a>
+          {% endif %}
+          <a class="btn btn-outline-light" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+      </nav>
+      <div class="container-fluid py-4">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="card p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Camera Feed</h5>
+                <button class="btn btn-primary" onclick="startCamera()">Start Webcam</button>
+              </div>
+              <video id="video" autoplay playsinline muted class="w-100 rounded"></video>
+              <canvas id="canvas" class="d-none"></canvas>
+              <div id="status" class="mt-3 text-info">Camera is ready to start.</div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card p-4">
+              {% if is_student %}
+                <h5 class="mb-3">Your Attendance</h5>
+                <p><strong>{{ student_info['name'] }}</strong> — {{ student_info['roll_no'] }} | {{ student_info['department'] }}</p>
+                <p>Total Present: <strong>{{ total_present }}</strong></p>
+                <p>Attendance Percentage: <strong>{{ attendance_percentage }}%</strong></p>
+                <div class="table-responsive">
+                  <table class="table table-dark table-striped">
+                    <thead><tr><th>Date</th><th>Check In</th><th>Confidence</th></tr></thead>
+                    <tbody>
+                      {% for record in records %}
+                        <tr><td>{{ record['attendance_date'] }}</td><td>{{ record['check_in'] }}</td><td>{{ record['confidence'] }}</td></tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              {% else %}
+                <h5 class="mb-3">Attendance Records</h5>
+                <form method="get" class="row g-2 mb-3">
+                  <div class="col-6"><input class="form-control" type="date" name="date" value="{{ selected_date }}"></div>
+                  <div class="col-6"><input class="form-control" name="student" placeholder="Student" value="{{ student_filter }}"></div>
+                  <div class="col-12"><button class="btn btn-primary w-100">Filter</button></div>
+                </form>
+                <div class="table-responsive">
+                  <table class="table table-dark table-striped">
+                    <thead><tr><th>Student</th><th>Roll</th><th>Time</th></tr></thead>
+                    <tbody>
+                      {% for record in records %}
+                      <tr><td>{{ record['student_name'] }}</td><td>{{ record['roll_no'] }}</td><td>{{ record['check_in'] }}</td></tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

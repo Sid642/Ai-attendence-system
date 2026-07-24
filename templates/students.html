@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Students | AI Attendance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="sidebar">
+      <h4 class="mb-4">AI Attendance</h4>
+      <a href="{{ url_for('dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="active" href="{{ url_for('students') }}"><i class="bi bi-people"></i> Students</a>
+      <a href="{{ url_for('attendance') }}"><i class="bi bi-camera-video"></i> Attendance</a>
+      <a href="{{ url_for('reports') }}"><i class="bi bi-graph-up"></i> Reports</a>
+      <a href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+    <div class="main-content">
+      <nav class="topbar">
+        <div><h4 class="mb-0">Student Management</h4></div>
+        <div><a class="btn btn-outline-light" href="{{ url_for('logout') }}">Logout</a></div>
+      </nav>
+      <div class="container-fluid py-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        <div class="card p-4 mb-4">
+          <h5 class="mb-3">Add Student</h5>
+          <form method="post" action="{{ url_for('add_student') }}" enctype="multipart/form-data" class="row g-3">
+            <div class="col-md-3"><input class="form-control" name="name" placeholder="Full Name" required></div>
+            <div class="col-md-2"><input class="form-control" name="roll_no" placeholder="Roll Number" required></div>
+            <div class="col-md-2"><input class="form-control" name="department" placeholder="Department" required></div>
+            <div class="col-md-2"><input class="form-control" name="email" placeholder="Email"></div>
+            <div class="col-md-2"><input class="form-control" name="phone" placeholder="Phone"></div>
+            <div class="col-md-1"><input class="form-control" type="file" name="photo" accept="image/*"></div>
+            <div class="col-md-12 mt-2"><input class="form-control" type="password" name="password" placeholder="Set password for student (optional)"></div>
+            <div class="col-12"><button class="btn btn-primary">Save Student</button></div>
+          </form>
+        </div>
+        <div class="card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Registered Students</h5>
+            <form class="d-flex gap-2" method="get">
+              <input class="form-control" name="q" placeholder="Search" value="{{ query }}">
+              <button class="btn btn-outline-light">Search</button>
+            </form>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-dark table-striped align-middle">
+              <thead><tr><th>Name</th><th>Roll No</th><th>Department</th><th>Email</th><th>Photo</th><th>Actions</th></tr></thead>
+              <tbody>
+                {% for student in students %}
+                <tr>
+                  <td>{{ student['name'] }}</td>
+                  <td>{{ student['roll_no'] }}</td>
+                  <td>{{ student['department'] }}</td>
+                  <td>{{ student['email'] or '-' }}</td>
+                  <td>{{ 'Yes' if student['photo_path'] else 'No' }}</td>
+                  <td>
+                    <a class="btn btn-sm btn-outline-info" href="{{ url_for('students') }}?q={{ student['roll_no'] }}">View</a>
+                    <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_student', student_id=student['id']) }}">Delete</a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

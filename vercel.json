@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "builds": [
+    {
+      "src": "AI_Attendance_System/app.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "(/.*)",
+      "dest": "AI_Attendance_System/app.py"
+    }
+  ]
+}

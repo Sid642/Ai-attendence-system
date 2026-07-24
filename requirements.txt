@@ -1,1 +1,12 @@
--r AI_Attendance_System/requirements.txt
+Flask==3.1.1
+Werkzeug==3.1.3
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+Pillow==11.3.0
+pandas==2.3.1
+openpyxl==3.1.5
+gunicorn==23.0.0
+face-recognition==1.3.0
+face-recognition-models==0.3.0
+dlib==19.24.6
+Flask-Session==0.8.0
